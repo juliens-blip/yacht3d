@@ -1,0 +1,269 @@
+openapi: 3.0.3
+info:
+  title: Yacht Brochure API
+  version: 0.1.0
+  description: API for brochure upload, parsing, and 3D model generation.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Healthcheck
+      responses:
+        "200":
+          description: API is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+              examples:
+                success:
+                  value:
+                    status: "ok"
+  /api/upload-brochure:
+    post:
+      summary: Upload a brochure PDF, parse boat data, and generate a baseline 3D model
+      description: Model generation runs during upload; model_url is available via GET /api/boat/{boat_id}.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+                - file
+      responses:
+        "200":
+          description: Upload and parsing succeeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResponse"
+              examples:
+                success:
+                  value:
+                    boat_id: "boat_ab12cd34"
+                    boat_params:
+                      model_name: "DOM133"
+                      loa_m: 40.5
+                      beam_m: 8.2
+                      draft_m: 2.1
+                      decks: 3
+                      has_aft_pool: true
+                      has_bow_jacuzzi: true
+                      has_side_balcony: false
+                      style: "modern_explorer"
+        "400":
+          description: Invalid file type or payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                invalid_file:
+                  value:
+                    detail: "Only PDF files are supported."
+        "500":
+          description: Failed to parse the brochure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                parse_error:
+                  value:
+                    detail: "Failed to parse brochure."
+  /api/generate-3d-model:
+    post:
+      summary: Generate a 3D model from a boat record or params
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateModelRequest"
+            examples:
+              by_id:
+                value:
+                  boat_id: "boat_ab12cd34"
+              by_params:
+                value:
+                  boat_params:
+                    model_name: "DOM133"
+                    loa_m: 40.5
+                    beam_m: 8.2
+                    draft_m: 2.1
+                    decks: 3
+                    has_aft_pool: true
+                    has_bow_jacuzzi: true
+                    has_side_balcony: false
+                    style: "modern_explorer"
+      responses:
+        "200":
+          description: Model generation succeeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenerateModelResponse"
+              examples:
+                success:
+                  value:
+                    boat_id: "boat_ab12cd34"
+                    model_url: "/models/boat_ab12cd34.glb"
+        "400":
+          description: Missing or invalid payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                invalid_payload:
+                  value:
+                    detail: "boat_id or boat_params is required."
+        "404":
+          description: Boat record not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                not_found:
+                  value:
+                    detail: "Boat not found."
+  /api/boat/{boat_id}:
+    get:
+      summary: Fetch stored boat parameters, model, and plans
+      parameters:
+        - name: boat_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Boat info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoatResponse"
+              examples:
+                success:
+                  value:
+                    boat_params:
+                      model_name: "DOM133"
+                      loa_m: 40.5
+                      beam_m: 8.2
+                      draft_m: 2.1
+                      decks: 3
+                      has_aft_pool: true
+                      has_bow_jacuzzi: true
+                      has_side_balcony: false
+                      style: "modern_explorer"
+                    model_url: "/models/boat_ab12cd34.glb"
+                    plans:
+                      main_deck: "/plans/boat_ab12cd34_main_deck.png"
+                      upper_deck: "/plans/boat_ab12cd34_upper_deck.png"
+        "404":
+          description: Boat record not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                not_found:
+                  value:
+                    detail: "Boat not found."
+components:
+  schemas:
+    BoatParams:
+      type: object
+      properties:
+        model_name:
+          type: string
+        loa_m:
+          type: number
+          format: float
+        beam_m:
+          type: number
+          format: float
+        draft_m:
+          type: number
+          format: float
+        decks:
+          type: integer
+        has_aft_pool:
+          type: boolean
+        has_bow_jacuzzi:
+          type: boolean
+        has_side_balcony:
+          type: boolean
+        style:
+          type: string
+      required:
+        - model_name
+        - loa_m
+        - beam_m
+        - draft_m
+        - decks
+        - has_aft_pool
+        - has_bow_jacuzzi
+        - has_side_balcony
+        - style
+    UploadResponse:
+      type: object
+      properties:
+        boat_id:
+          type: string
+        boat_params:
+          $ref: "#/components/schemas/BoatParams"
+      required:
+        - boat_id
+        - boat_params
+    GenerateModelRequest:
+      type: object
+      properties:
+        boat_id:
+          type: string
+          nullable: true
+        boat_params:
+          $ref: "#/components/schemas/BoatParams"
+      description: Provide boat_id or boat_params to generate a model.
+    GenerateModelResponse:
+      type: object
+      properties:
+        boat_id:
+          type: string
+        model_url:
+          type: string
+      required:
+        - boat_id
+        - model_url
+    BoatResponse:
+      type: object
+      properties:
+        boat_params:
+          $ref: "#/components/schemas/BoatParams"
+        model_url:
+          type: string
+          nullable: true
+        plans:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+        - boat_params
+        - plans
+    ErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+        - detail

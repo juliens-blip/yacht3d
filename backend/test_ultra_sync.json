@@ -1,0 +1,87 @@
+{
+    "boat_params": {
+        "loa_m": 40.5,
+        "beam_m": 8.5,
+        "draft_m": 2.2
+    },
+    "hull_profile": {
+        "width_factors": [
+            [
+                0.0,
+                0.0
+            ],
+            [
+                0.1,
+                0.45
+            ],
+            [
+                0.3,
+                0.95
+            ],
+            [
+                0.5,
+                1.0
+            ],
+            [
+                0.8,
+                0.98
+            ],
+            [
+                1.0,
+                0.95
+            ]
+        ],
+        "bow_shape": "vertical",
+        "bow_angle_deg": 90
+    },
+    "sheer_line": {
+        "height_factors": [
+            [
+                0.0,
+                1.2
+            ],
+            [
+                0.4,
+                0.95
+            ],
+            [
+                0.8,
+                0.9
+            ],
+            [
+                1.0,
+                0.85
+            ]
+        ]
+    },
+    "superstructure": {
+        "style": "curved_modern",
+        "decks": [
+            {
+                "level": 1,
+                "name": "main",
+                "length_pct": 0.75,
+                "width_pct": 0.95,
+                "offset_x_pct": 0.05
+            },
+            {
+                "level": 2,
+                "name": "upper",
+                "length_pct": 0.55,
+                "width_pct": 0.85,
+                "offset_x_pct": 0.15
+            },
+            {
+                "level": 3,
+                "name": "sun",
+                "length_pct": 0.40,
+                "width_pct": 0.65,
+                "offset_x_pct": 0.20
+            }
+        ]
+    },
+    "materials": {
+        "hull_color_hex": "#002040",
+        "superstructure_color_hex": "#FFFFFF"
+    }
+}

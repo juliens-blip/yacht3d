@@ -1,0 +1,26 @@
+{
+  "boat_params": {
+    "beam_m": 0.0,
+    "decks": 0,
+    "draft_m": 0.0,
+    "has_aft_pool": false,
+    "has_bow_jacuzzi": false,
+    "has_side_balcony": false,
+    "loa_m": 0.0,
+    "model_name": "unknown_model",
+    "style": "modern_explorer"
+  },
+  "model_url": "/models/boat_fea35bb5.glb",
+  "plan_images": [
+    "D:\\Projects\\yacht3d\\backend\\storage\\plans\\boat_fea35bb5_deck_1.png",
+    "D:\\Projects\\yacht3d\\backend\\storage\\plans\\boat_fea35bb5_deck_2.png"
+  ],
+  "plans": {
+    "deck_1": "/plans/boat_fea35bb5_deck_1.png",
+    "deck_2": "/plans/boat_fea35bb5_deck_2.png"
+  },
+  "source_images": [
+    "D:\\Projects\\yacht3d\\backend\\storage\\images\\boat_fea35bb5_img_1.png",
+    "D:\\Projects\\yacht3d\\backend\\storage\\images\\boat_fea35bb5_img_2.png"
+  ]
+}

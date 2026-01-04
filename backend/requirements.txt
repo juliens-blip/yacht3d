@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pdfplumber
+pypdf
+pdf2image
+pillow
+numpy
+opencv-python
+trimesh
+shapely
+numpy
+google-generativeai
+scipy
