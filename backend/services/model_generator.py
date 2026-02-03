@@ -38,7 +38,6 @@ def generate_3d_model(
     output_path = models_dir / filename
 
     # Try wireframe generator first (new default)
-    # Try wireframe generator first (new default)
     if USE_WIREFRAME_GENERATOR:
         # 1. Try LLM Generation (AI Architect)
         try:
@@ -90,31 +89,20 @@ def generate_3d_model(
         except Exception as e:
             logger.error(f"LLM Architecture failed: {e}")
 
-        # 2. Fallback to procedural wireframe (Legacy)
-        try:
-            from create_wireframe_model import generate_wireframe_model
-            logger.info("Fallback: Generating procedural wireframe model for %s", boat_id)
-            return generate_wireframe_model(boat_params, output_path)
-        except Exception as exc:
-            logger.warning("Wireframe generation failed, trying fallbacks: %s", exc)
-
-    # Fallback: Try Blender pipeline with silhouette/plan analysis
+    # Prepare Blender inputs from images/plans (if any)
     silhouette = []
     if source_images:
-        debug_path = None
-        if debug_dir:
-            debug_path = debug_dir / f"{boat_id}_silhouette.png"
+        debug_path = debug_dir / f"{boat_id}_silhouette.png" if debug_dir else None
         silhouette = build_silhouette_curve(source_images, debug_path=debug_path)
 
     width_profile: List[List[float]] = []
     if plan_images:
         candidates = [path for path in plan_images if path.exists()]
-        debug_path = None
-        if debug_dir:
-            debug_path = debug_dir / f"{boat_id}_plan_mask.png"
+        debug_path = debug_dir / f"{boat_id}_plan_mask.png" if debug_dir else None
         if candidates:
             width_profile = build_width_profile(candidates, debug_path=debug_path)
 
+    # 2. If we have usable silhouettes/plan data, try Blender before procedural wireframe.
     if silhouette or width_profile:
         try:
             work_dir = models_dir / f"{boat_id}_blender"
@@ -126,7 +114,15 @@ def generate_3d_model(
                 work_dir=work_dir,
             )
         except Exception as exc:
-            logger.warning("Blender generation failed, falling back to base model: %s", exc)
+            logger.warning("Blender generation failed, falling back to procedural wireframe: %s", exc)
+
+    # 3. Fallback to procedural wireframe (Legacy)
+    try:
+        from create_wireframe_model import generate_wireframe_model
+        logger.info("Fallback: Generating procedural wireframe model for %s", boat_id)
+        return generate_wireframe_model(boat_params, output_path)
+    except Exception as exc:
+        logger.warning("Wireframe generation failed, trying base model: %s", exc)
 
     # Final fallback: copy base model
     if base_model_path.exists():

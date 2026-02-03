@@ -8,6 +8,7 @@ STORAGE_DIR = BASE_DIR / "storage"
 UPLOADS_DIR = STORAGE_DIR / "uploads"
 PLANS_DIR = STORAGE_DIR / "plans"
 MODELS_DIR = STORAGE_DIR / "models"
+SPLATS_DIR = STORAGE_DIR / "splats"
 BOATS_DIR = STORAGE_DIR / "boats"
 IMAGES_DIR = STORAGE_DIR / "images"
 
@@ -16,6 +17,7 @@ def ensure_storage_dirs() -> None:
     UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    SPLATS_DIR.mkdir(parents=True, exist_ok=True)
     BOATS_DIR.mkdir(parents=True, exist_ok=True)
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 

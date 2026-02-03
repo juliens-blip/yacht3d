@@ -1,7 +1,9 @@
-import { Suspense, useMemo, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, useGLTF, Html, Stage, Environment } from '@react-three/drei';
+import { Suspense, useMemo, useRef, useState } from 'react';
+import { Canvas, type ThreeEvent } from '@react-three/fiber';
+import { OrbitControls, useGLTF, Html, Stage } from '@react-three/drei';
 import * as THREE from 'three';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { EffectComposer, Bloom, SSAO } from '@react-three/postprocessing';
 import { LoadingSpinner } from './LoadingSpinner';
 import { ErrorBoundary } from './ErrorBoundary';
 import { getAssetUrl } from '../config/api';
@@ -9,9 +11,10 @@ import './BoatViewer.css';
 
 interface Props {
   modelUrl: string | null;
+  onTargetChange?: (target: [number, number, number]) => void;
 }
 
-function Model({ url }: { url: string }) {
+function Model({ url, onPick }: { url: string; onPick?: (point: [number, number, number]) => void }) {
   const { scene } = useGLTF(url);
 
   useMemo(() => {
@@ -31,21 +34,41 @@ function Model({ url }: { url: string }) {
           const mat = mesh.material as THREE.MeshStandardMaterial;
           // Glossy Hull
           if (mesh.name === 'Hull') {
-            mat.roughness = 0.2;
-            mat.metalness = 0.1;
-            mat.envMapIntensity = 1.0;
+            mat.roughness = 0.15;
+            mat.metalness = 0.05;
+            mat.envMapIntensity = 1.5;
           }
           // Glass
           if (mesh.name === 'Superstructure' && mat.opacity < 1) {
             mat.roughness = 0.0;
             mat.metalness = 0.5;
           }
+          if (mesh.name === 'Deck') {
+            mat.roughness = 0.6;
+            mat.metalness = 0.0;
+            mat.envMapIntensity = 0.3;
+          }
+          if (mesh.name.includes('Railing') || mesh.name.includes('Rail')) {
+            mat.roughness = 0.2;
+            mat.metalness = 0.9;
+            mat.envMapIntensity = 2.0;
+          }
         }
       }
     });
   }, [scene]);
 
-  return <primitive object={scene} />;
+  return (
+    <primitive
+      object={scene}
+      onPointerDown={(event: ThreeEvent<PointerEvent>) => {
+        if (!onPick) return;
+        event.stopPropagation();
+        const { x, y, z } = event.point;
+        onPick([x, y, z]);
+      }}
+    />
+  );
 }
 
 function PlaceholderWireframe() {
@@ -61,14 +84,36 @@ function PlaceholderWireframe() {
   );
 }
 
-export function BoatViewer({ modelUrl }: Props) {
+export function BoatViewer({ modelUrl, onTargetChange }: Props) {
   const fullUrl = modelUrl ? getAssetUrl(modelUrl) : null;
+  const controlsRef = useRef<OrbitControlsImpl | null>(null);
+  const [usePostprocessing] = useState(() => {
+    if (typeof navigator === 'undefined') return true;
+    const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    const isLowGpu = navigator.hardwareConcurrency <= 4;
+    return !(isMobile || isLowGpu);
+  });
+
+  const handleControlsChange = () => {
+    if (!onTargetChange || !controlsRef.current) return;
+    const target = controlsRef.current.target;
+    onTargetChange([target.x, target.y, target.z]);
+  };
 
   return (
     <div className="boat-viewer realistic-style">
       <ErrorBoundary fallback={<div className="error">Viewer Error</div>}>
-        <Canvas shadows dpr={[1, 2]} camera={{ position: [10, 8, 10], fov: 40 }}>
-          <fog attach="fog" args={['#f0f0f0', 10, 50]} />
+        <Canvas
+          shadows
+          dpr={[1, 2]}
+          camera={{ position: [12, 6, 12], fov: 35, near: 0.1, far: 1000 }}
+          gl={{
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.0,
+            outputColorSpace: THREE.SRGBColorSpace,
+          }}
+        >
+          <fog attach="fog" args={['#e8eef5', 20, 80]} />
 
           <Suspense fallback={
             <Html center>
@@ -78,8 +123,8 @@ export function BoatViewer({ modelUrl }: Props) {
             </Html>
           }>
             {fullUrl ? (
-              <Stage environment="city" intensity={0.6} contactShadow={{ opacity: 0.5, blur: 2 }}>
-                <Model url={fullUrl} />
+              <Stage environment="city" intensity={1.2} adjustCamera={1.2}>
+                <Model url={fullUrl} onPick={onTargetChange} />
               </Stage>
             ) : (
               <group>
@@ -87,10 +132,27 @@ export function BoatViewer({ modelUrl }: Props) {
                 <PlaceholderWireframe />
               </group>
             )}
-            <Environment preset="city" />
           </Suspense>
 
-          <OrbitControls makeDefault autoRotate={!fullUrl} />
+          {usePostprocessing && (
+            <EffectComposer>
+              <Bloom intensity={0.3} luminanceThreshold={0.9} luminanceSmoothing={0.9} mipmapBlur />
+              <SSAO samples={16} radius={0.5} intensity={30} luminanceInfluence={0.6} />
+            </EffectComposer>
+          )}
+
+          <OrbitControls
+            ref={controlsRef}
+            makeDefault
+            autoRotate={!fullUrl}
+            autoRotateSpeed={0.5}
+            enableDamping
+            dampingFactor={0.05}
+            minDistance={5}
+            maxDistance={50}
+            maxPolarAngle={Math.PI / 2 + 0.3}
+            onChange={handleControlsChange}
+          />
         </Canvas>
       </ErrorBoundary>
 

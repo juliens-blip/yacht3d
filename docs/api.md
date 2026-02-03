@@ -61,6 +61,7 @@ Example response:
     "style": "modern_explorer"
   }
 }
+```
 
 ### POST /api/generate-3d-model
 Generate a 3D model from a stored boat record or direct params.
@@ -88,10 +89,9 @@ Example response:
   "model_url": "/models/boat_ab12cd34.glb"
 }
 ```
-```
 
 ### GET /api/boat/{boat_id}
-Fetch stored boat data, model URL, and plan images.
+Fetch stored boat data, model URL, optional splat scene, hotspots, and plan images.
 
 Example request:
 ```bash
@@ -113,6 +113,16 @@ Example response:
     "style": "modern_explorer"
   },
   "model_url": "/models/boat_ab12cd34.glb",
+  "splat_url": "/splats/boat_ab12cd34.splat",
+  "hotspots": [
+    {
+      "id": "master_suite",
+      "position": [1.2, 1.5, -0.8],
+      "label": "Master Suite",
+      "description": "Owner cabin",
+      "plan_ref": { "deck": "main_deck", "x": 0.62, "y": 0.41 }
+    }
+  ],
   "plans": {
     "main_deck": "/plans/boat_ab12cd34_main_deck.png",
     "upper_deck": "/plans/boat_ab12cd34_upper_deck.png"
@@ -120,9 +130,87 @@ Example response:
 }
 ```
 
+### GET /api/boat/{boat_id}/splat
+Fetch only the splat scene URL.
+
+Example response:
+```json
+{
+  "splat_url": "/splats/boat_ab12cd34.splat"
+}
+```
+
+### GET /api/boat/{boat_id}/hotspots
+Fetch only the hotspots list.
+
+Example response:
+```json
+{
+  "hotspots": [
+    {
+      "id": "master_suite",
+      "position": [1.2, 1.5, -0.8],
+      "label": "Master Suite",
+      "description": "Owner cabin",
+      "plan_ref": { "deck": "main_deck", "x": 0.62, "y": 0.41 }
+    }
+  ]
+}
+```
+
+### POST /api/boat/{boat_id}/hotspots
+Replace the hotspots list for a boat.
+
+Example request:
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"hotspots":[{"id":"master_suite","position":[1.2,1.5,-0.8],"label":"Master Suite"}]}' \
+  http://localhost:8000/api/boat/boat_ab12cd34/hotspots
+```
+
+Example response:
+```json
+{
+  "hotspots": [
+    {
+      "id": "master_suite",
+      "position": [1.2, 1.5, -0.8],
+      "label": "Master Suite",
+      "description": null,
+      "plan_ref": null
+    }
+  ]
+}
+```
+
+### POST /api/boat/{boat_id}/upload-splat
+Upload a splat file and attach it to the boat record.
+Accepted extensions: `.splat`, `.ksplat`, `.ply` (max 500MB).
+
+Example request:
+```bash
+curl -X POST \
+  -F "file=@/path/to/scene.splat" \
+  http://localhost:8000/api/boat/boat_ab12cd34/upload-splat
+```
+
+Example response:
+```json
+{
+  "splat_url": "/splats/boat_ab12cd34.splat"
+}
+```
+
 ## Static files
 - `/models` serves files from `backend/storage/models`.
 - `/plans` serves files from `backend/storage/plans`.
+- `/splats` serves files from `backend/storage/splats`.
+
+## Notes for Advanced Splat Rendering
+If you enable the GaussianSplats3D renderer in the frontend, set COOP/COEP headers
+for SharedArrayBuffer support. In this repo, Vite dev server already sets:
+`Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`.
 
 ## Error codes
 - 400 Bad Request: invalid file type.

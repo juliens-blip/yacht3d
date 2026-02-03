@@ -1,9 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'url'
+import { dirname, resolve } from 'path'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      'hls.js': resolve(__dirname, 'src/shims/hls.js'),
+    },
+  },
   optimizeDeps: {
     // Pre-bundle three.js ecosystem and all drei sub-dependencies
     // to avoid "504 Outdated Optimize Dep" errors
@@ -23,8 +32,8 @@ export default defineConfig({
       'detect-gpu',
       'stats-gl',
       'stats.js',
-      'hls.js',
       'tunnel-rat',
+      '@mkkellogg/gaussian-splats-3d',
     ],
     // Exclude problematic dependencies that should be loaded as ESM
     exclude: [],
@@ -34,6 +43,10 @@ export default defineConfig({
     },
   },
   server: {
+    headers: {
+      'Cross-Origin-Embedder-Policy': 'require-corp',
+      'Cross-Origin-Opener-Policy': 'same-origin',
+    },
     // Enable warm-up for faster initial load
     warmup: {
       clientFiles: ['./src/components/BoatViewer.tsx'],

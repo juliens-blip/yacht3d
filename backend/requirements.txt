@@ -9,6 +9,8 @@ numpy
 opencv-python
 trimesh
 shapely
-numpy
 google-generativeai
 scipy
+backoff
+networkx
+mapbox_earcut

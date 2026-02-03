@@ -63,9 +63,27 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+.viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.viewer-subheader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: -0.5rem 0 0.75rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
 .viewer-section h2,
 .plans-section h2 {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: 1.25rem;
   color: #333;
 }

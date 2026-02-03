@@ -1,0 +1,28 @@
+.splat-renderer-toggle {
+  display: inline-flex;
+  gap: 0.4rem;
+  background: #e2e8f0;
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+.splat-renderer-toggle button {
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.splat-renderer-toggle button.active {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.splat-renderer-toggle button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,26 @@
+.hotspot-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(10, 20, 30, 0.7);
+  color: #f8fafc;
+  padding: 0.3rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+}
+
+.hotspot-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+.hotspot-label {
+  white-space: nowrap;
+}

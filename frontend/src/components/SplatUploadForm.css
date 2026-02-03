@@ -1,0 +1,53 @@
+.splat-upload-form {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+}
+
+.splat-upload-form h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.splat-upload-form .hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.splat-upload-form input[type='file'] {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.splat-upload-form button {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.splat-upload-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.splat-upload-form .note {
+  margin: 0;
+  font-size: 0.7rem;
+  color: #cbd5f5;
+}
+
+.splat-upload-form .error {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #fca5a5;
+}

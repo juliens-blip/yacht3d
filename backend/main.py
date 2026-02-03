@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from uuid import uuid4
 
@@ -6,13 +7,23 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from schemas import BoatResponse, GenerateModelRequest, GenerateModelResponse, UploadResponse
+from schemas import (
+    BoatResponse,
+    GenerateModelRequest,
+    GenerateModelResponse,
+    HotspotsResponse,
+    HotspotsUpdate,
+    SplatResponse,
+    UploadResponse,
+    UploadSplatResponse,
+)
 from services.brochure_parser import extract_marketing_images, parse_brochure
 from services.model_generator import generate_3d_model
 from storage import (
     IMAGES_DIR,
     MODELS_DIR,
     PLANS_DIR,
+    SPLATS_DIR,
     UPLOADS_DIR,
     ensure_storage_dirs,
     load_boat_record,
@@ -52,6 +63,7 @@ app.add_middleware(
 
 app.mount("/models", StaticFiles(directory=MODELS_DIR), name="models")
 app.mount("/plans", StaticFiles(directory=PLANS_DIR), name="plans")
+app.mount("/splats", StaticFiles(directory=SPLATS_DIR), name="splats")
 
 
 @app.get("/health")
@@ -97,6 +109,8 @@ async def upload_brochure(file: UploadFile = File(...)) -> UploadResponse:
     record = {
         "boat_params": boat_params,
         "model_url": model_url,
+        "splat_url": None,
+        "hotspots": [],
         "plans": plans,
         "source_images": [str(path) for path in marketing_images],
         "plan_images": [str(path) for path in plan_images],
@@ -115,8 +129,74 @@ def get_boat(boat_id: str) -> BoatResponse:
     return BoatResponse(
         boat_params=record.get("boat_params", {}),
         model_url=record.get("model_url"),
+        splat_url=record.get("splat_url"),
+        hotspots=record.get("hotspots", []),
         plans=record.get("plans", {}),
     )
+
+
+@app.get("/api/boat/{boat_id}/splat", response_model=SplatResponse)
+def get_boat_splat(boat_id: str) -> SplatResponse:
+    try:
+        record = load_boat_record(boat_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Boat not found.") from exc
+    return SplatResponse(splat_url=record.get("splat_url"))
+
+
+@app.get("/api/boat/{boat_id}/hotspots", response_model=HotspotsResponse)
+def get_boat_hotspots(boat_id: str) -> HotspotsResponse:
+    try:
+        record = load_boat_record(boat_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Boat not found.") from exc
+    return HotspotsResponse(hotspots=record.get("hotspots", []))
+
+
+@app.post("/api/boat/{boat_id}/hotspots", response_model=HotspotsResponse)
+def update_boat_hotspots(boat_id: str, payload: HotspotsUpdate) -> HotspotsResponse:
+    try:
+        load_boat_record(boat_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Boat not found.") from exc
+    update_boat_record(boat_id, {"hotspots": [spot.model_dump() for spot in payload.hotspots]})
+    return HotspotsResponse(hotspots=payload.hotspots)
+
+
+@app.post("/api/boat/{boat_id}/upload-splat", response_model=UploadSplatResponse)
+async def upload_boat_splat(boat_id: str, file: UploadFile = File(...)) -> UploadSplatResponse:
+    if not re.match(r"^[a-zA-Z0-9_-]+$", boat_id):
+        raise HTTPException(status_code=400, detail="Invalid boat_id format.")
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="Missing filename.")
+    ext = Path(file.filename).suffix.lower()
+    if ext not in {".splat", ".ply", ".ksplat"}:
+        raise HTTPException(status_code=400, detail="Only .splat, .ksplat, or .ply files are supported.")
+
+    max_size_bytes = 500 * 1024 * 1024  # 500MB
+    file.file.seek(0, os.SEEK_END)
+    size = file.file.tell()
+    file.file.seek(0)
+    if size > max_size_bytes:
+        raise HTTPException(status_code=413, detail=f"File too large (max {max_size_bytes} bytes).")
+
+    try:
+        load_boat_record(boat_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Boat not found.") from exc
+
+    splat_path = SPLATS_DIR / f"{boat_id}{ext}"
+    try:
+        content = await file.read()
+    finally:
+        await file.close()
+    if ext == ".ply" and not (content.startswith(b"ply\n") or content.startswith(b"ply\r\n")):
+        raise HTTPException(status_code=400, detail="Invalid PLY file format.")
+    splat_path.write_bytes(content)
+
+    splat_url = f"/splats/{splat_path.name}"
+    update_boat_record(boat_id, {"splat_url": splat_url})
+    return UploadSplatResponse(splat_url=splat_url)
 
 
 @app.post("/api/generate-3d-model", response_model=GenerateModelResponse)
@@ -150,6 +230,8 @@ def generate_3d_model_endpoint(request: GenerateModelRequest) -> GenerateModelRe
             {
                 "boat_params": boat_params,
                 "model_url": None,
+                "splat_url": None,
+                "hotspots": [],
                 "plans": {},
                 "source_images": [],
             },

@@ -18,7 +18,23 @@ export interface UploadResponse {
 export interface BoatResponse {
   boat_params: BoatParams;
   model_url: string | null;
+  splat_url?: string | null;
+  hotspots?: Hotspot[];
   plans: Record<string, string>;
+}
+
+export interface PlanRef {
+  deck: string;
+  x: number;
+  y: number;
+}
+
+export interface Hotspot {
+  id: string;
+  position: [number, number, number];
+  label: string;
+  description?: string;
+  plan_ref?: PlanRef | null;
 }
 
 export interface GenerateModelResponse {

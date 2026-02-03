@@ -2,7 +2,7 @@ import os
 import json
 import logging
 import backoff
-from typing import Dict, Optional, Any
+from typing import Dict, Optional, Any, List
 from pathlib import Path
 
 # Configure logging
