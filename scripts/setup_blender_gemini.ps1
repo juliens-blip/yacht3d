@@ -37,4 +37,4 @@ if ($GeminiKey -ne "") {
 Write-Host "Updated .env at $envFile"
 Write-Host "To verify:"
 Write-Host "  cd $ProjectRoot\backend"
-Write-Host "  ..\.venv-win\Scripts\python.exe -c \"from services.blender_pipeline import find_blender_executable; print(find_blender_executable())\""
+Write-Host '  ..\.venv-win\Scripts\python.exe -c "from services.blender_pipeline import find_blender_executable; print(find_blender_executable())"'

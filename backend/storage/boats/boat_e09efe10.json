@@ -1,0 +1,30 @@
+{
+  "boat_params": {
+    "beam_m": 8.69,
+    "decks": 1,
+    "draft_m": 2.13,
+    "has_aft_pool": true,
+    "has_bow_jacuzzi": false,
+    "has_side_balcony": true,
+    "loa_m": 40.92,
+    "model_name": "DOM133",
+    "style": "modern_explorer"
+  },
+  "hotspots": [],
+  "model_url": "/models/boat_e09efe10.glb",
+  "plan_images": [
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\plans\\boat_e09efe10_deck_29.png"
+  ],
+  "plans": {
+    "deck_29": "/plans/boat_e09efe10_deck_29.png"
+  },
+  "source_images": [
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\images\\boat_e09efe10_img_1.png",
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\images\\boat_e09efe10_img_2.png",
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\images\\boat_e09efe10_img_3.png",
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\images\\boat_e09efe10_img_4.png",
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\images\\boat_e09efe10_img_5.png",
+    "C:\\Users\\beatr\\yacht3d\\backend\\storage\\images\\boat_e09efe10_img_6.png"
+  ],
+  "splat_url": null
+}

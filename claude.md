@@ -48,10 +48,26 @@
 | T-038 | Generate tiny PLY file method for E2E splat test | AMP (w4) | LOW | COMPLETED | 2026-02-03 |
 | T-039 | Outline splat E2E steps once PLY exists | Antigravity (w2) | LOW | COMPLETED | 2026-02-03 |
 | T-040 | Generate tiny PLY asset + run splat E2E test (upload + hotspots) | Codex (w6) | HIGH | COMPLETED | 2026-02-03 |
+| T-045 | Check Blender install status + verify BLENDER_PATH detection | Claude (w3) | MED | COMPLETED | 2026-02-03 |
+| T-046 | Additional tests after Blender/Gemini activation | AMP (w4) | LOW | COMPLETED | 2026-02-03 |
+| T-047 | Agent-library tooling suggestions for Blender/Gemini automation | Antigravity (w2) | LOW | COMPLETED | 2026-02-03 |
 | T-041 | Add Blender/Gemini setup automation scripts | Codex (w6) | MED | COMPLETED | 2026-02-03 |
 | T-042 | Review automation scripts for completeness | Claude (w3) | LOW | COMPLETED | 2026-02-03 |
 | T-043 | Provide quick-start checklist for Blender/Gemini activation | AMP (w4) | LOW | COMPLETED | 2026-02-03 |
 | T-044 | Re-run full test suite after Blender/Gemini script + postFX updates | Codex (w6) | HIGH | COMPLETED | 2026-02-03 |
+| T-045 | Check Blender install status + verify BLENDER_PATH detection | Claude (w3) | MED | COMPLETED | 2026-02-03 |
+| T-046 | Additional tests after Blender/Gemini activation | AMP (w4) | LOW | COMPLETED | 2026-02-03 |
+| T-047 | Agent-library tooling suggestions for Blender/Gemini automation | Antigravity (w2) | LOW | COMPLETED | 2026-02-03 |
+| T-048 | Install Blender and validate BLENDER_PATH + E2E PDF with Blender | Codex (w6) | HIGH | COMPLETED | 2026-02-03 |
+| T-049 | Add run-all-tests scripts + deployment notes | Codex (w6) | MED | COMPLETED | 2026-02-03 |
+| T-050 | Update Gemini model to gemini-flash-latest + verify | Codex (w6) | MED | COMPLETED | 2026-02-03 |
+| T-051 | Generate PLY splat from GLB + E2E upload | Codex (w6) | HIGH | COMPLETED | 2026-02-03 |
+| T-052 | Add one-click local run scripts | Codex (w6) | MED | COMPLETED | 2026-02-03 |
+| T-057 | Install VS Build Tools C++ on D: (offline layout) with nmake.exe | Antigravity (w2) | MED | COMPLETED | 2026-02-04 |
+| T-056 | Diagnose why Build Tools C++ install on D: is not providing nmake | Claude (w3) | MED | COMPLETED | 2026-02-04 |
+| T-058 | Fix ffmpeg PATH for Nerfstudio ns-process-data | Claude (w3) | HIGH | COMPLETED | 2026-02-04 |
+| T-059 | Install COLMAP for Nerfstudio SfM pipeline | Claude (w3) | HIGH | COMPLETED | 2026-02-04 |
+| T-060 | Run ns-process-data to generate Nerfstudio dataset | Claude (w3) | HIGH | IN_PROGRESS | 2026-02-04 |
 
 ## Task Completion Log
 | Date | LLM | Task ID | Duration | Status | Notes |
@@ -94,16 +110,298 @@
 | 2026-02-03 | AMP (w4) | T-033 | 25m | COMPLETED | Created Blender/Gemini setup guide with exact commands for Windows/macOS/Linux. Covers: Blender installation (winget/brew/snap), BLENDER_PATH configuration, Gemini API key setup, verification commands, automation scripts (Bash + PowerShell), troubleshooting, E2E tests. Both OPTIONAL (app works with procedural wireframe fallback). Includes setup_blender_gemini.sh/ps1 automation scripts. Doc: `docs/T033_blender_gemini_setup.md`. No code changes. |
 | 2026-02-03 | Antigravity (w2) | T-022 | 20m | COMPLETED | Smoke check plan + pytest test cases for splat workflow. No tests exist yet (backend/frontend). Proposed 15+ test cases covering: upload validation, PLY header check, path traversal, hotspot CRUD, NaN/bounds validation. Blockers: need `conftest.py` + fixtures. Smoke commands documented inline (T-022). No code changes. |
 | 2026-02-03 | Claude (w3) | T-026 | - | COMPLETED | Full 3D pipeline review. Reviewed `model_generator.py`, `llm_3d_architect.py`, `blender_pipeline.py`, `generate_realistic.py`, `create_wireframe_model.py`, `image_analyzer.py`. Found 6 quality issues + 4 code improvements. Findings inline (T-026). No code changes. |
+| 2026-02-03 | Codex | T-048 | 20m | COMPLETED | Installed Blender via winget, fixed `.env` BLENDER_PATH, verified detection, and ran E2E PDF with BLENDER_PATH set. Files: `backend/.env`, `scripts/setup_blender_gemini.ps1`, `backend/tests/check_blender_env.py`. |
 | 2026-02-03 | Codex | T-032 | 10m | COMPLETED | Postprocessing plan implemented (Bloom/SSAO + device guard) in BoatViewer; see T-035/T-036. |
 | 2026-02-03 | Codex | T-034 | 10m | COMPLETED | Splat E2E plan prepared; blocked on a real `.splat/.ply/.ksplat` asset to upload. |
+| 2026-02-03 | Codex | T-049 | 10m | COMPLETED | Added `scripts/run-all-tests.ps1`, `scripts/run-all-tests.sh`, and `docs/DEPLOYMENT.md` + `docs/OPENAPI_UPDATE.md`. |
+| 2026-02-03 | Codex | T-050 | 10m | COMPLETED | Updated Gemini model to `gemini-flash-latest`, validated model list, and reran E2E with Gemini key. Files: `backend/services/llm_3d_architect.py`, `backend/tests/check_gemini_models.py`. |
+| 2026-02-03 | Codex | T-051 | 15m | COMPLETED | Added GLB→PLY converter + ran E2E splat upload from GLB. Files: `backend/scripts/glb_to_pointcloud.py`, `backend/tests/run_e2e_splat_from_glb.py`, `docs/SPATIAL_SPLAT_FROM_GLB.md`. |
+| 2026-02-03 | Codex | T-052 | 10m | COMPLETED | Added local run scripts (`scripts/run-local.ps1`, `scripts/run-local.sh`) + doc `docs/RUN_LOCAL.md`, updated `docs/DEPLOYMENT.md`. |
 | 2026-02-03 | Antigravity (w2) | T-028 | 15m | COMPLETED | Toolchain audit. **Blender:** NOT installed, path env documented. **Poppler:** UNKNOWN (needed for pdf2image). **Deps:** OK (backoff, networkx, mapbox_earcut added by T-029). **Quick wins:** 1) Install Blender via winget (`winget install BlenderFoundation.Blender`), 2) Install Poppler (`choco install poppler`), 3) Remove duplicate numpy in requirements.txt, 4) Pin dep versions. Inline findings (T-028). No code changes. |
 | 2026-02-03 | Claude (w3) | T-020 | - | COMPLETED | **Blocker:** pytest not installed (`ModuleNotFoundError`). No existing test files in `backend/`. Proposed full pytest setup: requirements-test.txt, conftest.py with TestClient fixture, 13 test cases for splat/hotspot endpoints. Findings inline (T-020). No code changes. |
 | 2026-02-03 | Antigravity (w2) | T-034 | 20m | COMPLETED | Created E2E test plan for splat upload + hotspots. Backend: 7 pytest tests passing. Frontend: manual E2E steps documented (no Playwright yet). Required assets: sample .splat/.ply generation methods listed. Blockers: no real .splat in repo, no frontend automation. Doc: `docs/T034_splat_e2e_test_plan.md`. No code changes. |
 | 2026-02-03 | AMP (w4) | T-038 | 20m | COMPLETED | Created PLY generation utility + E2E tests. Files: `backend/tests/generate_test_splat.py` (generates minimal binary PLY point clouds, 100-1000 points, ~1.7-15KB), `backend/tests/test_e2e_splat.py` (2 E2E tests: upload PLY + retrieve, upload + hotspots workflow), `backend/tests/README.md` (test suite docs), `backend/tests/test_assets/` (test_small.ply, test_medium.ply). All 9 pytest tests passing. |
 | 2026-02-03 | AMP (w4) | T-043 | 25m | COMPLETED | Created Windows-focused quick-start guide: `QUICKSTART_BLENDER_GEMINI.md` (4 parts: Blender install, Gemini API, verification, E2E test). References automation scripts (`scripts/setup_blender_gemini.ps1`/`.sh`), includes status check PowerShell snippet, troubleshooting shortcuts, FAQ. Complements full guide in `docs/T033_blender_gemini_setup.md`. Both features remain OPTIONAL. |
+| 2026-02-03 | AMP (w4) | T-046 | 30m | COMPLETED | Created comprehensive Blender/Gemini integration test suite. Files: `backend/tests/test_blender_gemini_integration.py` (16 tests across 5 categories: Blender integration, Gemini API, combined pipeline, env config, performance), `docs/T046_blender_gemini_test_cases.md` (test docs + run guides). Tests auto-skip when features unavailable. Updated `backend/tests/README.md` with new coverage (25 total tests). All non-integration tests passing (9 passed, 3 skipped). |
 | 2026-02-03 | Claude (w3) | T-037 | 5m | COMPLETED | Documented minimal PLY spec for splat E2E testing. **Minimal ASCII PLY:** 4 vertices, ~150 bytes (header + x/y/z/rgb per vertex). **Binary generator:** `generate_test_splat.py` creates 100-1000 point clouds (1.7-15KB). **Upload steps:** POST PDF → POST splat → POST hotspots. Superseded by T-038/T-040 implementations. No code changes. |
 | 2026-02-03 | Antigravity (w2) | T-039 | 15m | COMPLETED | Updated `docs/T034_splat_e2e_test_plan.md` with detailed splat E2E steps now that PLY exists: Quick Start section (9 pytest tests), available test assets in repo, 5-step backend E2E workflow, 9-step frontend E2E (manual), resolved PLY blocker. No code changes. |
+| 2026-02-03 | Antigravity (w2) | T-047 | 15m | COMPLETED | Agent-library tooling suggestions for Blender/Gemini automation. See T-047 Findings below. **Applicable agents:** test-engineer (test strategy/pytest), debugger (Blender errors), test-code (validation), video-editor (FFmpeg for render previews). **New skill recommended:** `blender-gemini-setup` skill. No code changes. |
+
+## T-047 Findings: Agent-Library Tools for Blender/Gemini Automation
+
+### Applicable Existing Agents
+
+| Agent | Use Case for Blender/Gemini | Priority |
+|-------|----------------------------|----------|
+| **test-engineer** | Create pytest suite for Blender/Gemini integration tests (already done in T-046). Test pyramid: unit tests for env detection, integration tests for model gen, E2E for full pipeline. | HIGH |
+| **debugger** | Debug Blender subprocess failures, analyze stderr output, diagnose Gemini API errors. Capture stack traces from `blender_pipeline.py`. | HIGH |
+| **test-code** | Validate Blender output quality without modifying code. Check GLB validity, mesh integrity, material export. | MED |
+| **video-editor** | Generate render previews using FFmpeg. Could create turntable animations of generated models for QA review. | LOW |
+| **mcp-testing-engineer** | If Gemini is exposed via MCP server, validate JSON-RPC compliance and API key handling. | LOW |
+
+### Recommended New Skill: `blender-gemini-setup`
+
+Location: `agents_library/skills/blender-gemini-setup/SKILL.md`
+
+```markdown
+---
+name: blender-gemini-setup
+description: Automate Blender/Gemini toolchain setup for yacht3d 3D model generation.
+---
+
+# Blender/Gemini Setup Skill
+
+Use this skill to set up or verify the Blender/Gemini toolchain.
+
+## Quick Workflow
+
+1. **Blender Installation**
+   - Windows: `winget install BlenderFoundation.Blender`
+   - macOS: `brew install --cask blender`
+   - Linux: `snap install blender --classic`
+
+2. **Environment Configuration**
+   - Copy `.env.example` to `.env`
+   - Set `BLENDER_PATH` to Blender executable
+   - Set `GEMINI_API_KEY` (optional, for LLM architecture)
+
+3. **Verification**
+   - Run `python backend/tests/check_blender_env.py`
+   - Run `pytest backend/tests/test_blender_gemini_integration.py`
+
+4. **Automation Scripts**
+   - Windows: `scripts/setup_blender_gemini.ps1`
+   - Unix: `scripts/setup_blender_gemini.sh`
+
+## Notes
+- Both features are OPTIONAL (procedural wireframe fallback exists)
+- Blender required for high-quality mesh generation
+- Gemini required for LLM-driven 3D architecture
+```
+
+### Existing Skill Reference
+
+The `splat-pipeline` skill (`agents_library/skills/splat-pipeline/SKILL.md`) provides a good template for the new skill structure.
+
+### Phase 2 Recommendations
+
+1. **Create `blender-gemini-setup` skill** for consistent onboarding
+2. **Add CI agent** to run integration tests on Blender availability
+3. **Add render-preview agent** using video-editor for GLB turntable renders
 | 2026-02-03 | Claude (w3) | T-042 | 10m | COMPLETED | Reviewed `scripts/setup_blender_gemini.ps1` + `.sh`. **Completeness:** Both scripts handle .env creation, Blender detection, key configuration, and verification commands. **Safety:** No security issues found — safe file ops only, no code injection risks. **Minor improvements:** 1) Hardcoded paths could use `$PSScriptRoot`/`dirname`, 2) No .env backup before modification, 3) No API key format validation, 4) Docs reference `backend/scripts/` but actual location is `scripts/`. Overall: **SHIP-READY** for MVP. See T-042 Findings below. No code changes. |
+| 2026-02-03 | Claude (w3) | T-045 | 5m | COMPLETED | Verified Blender install status. **Blender 5.0.1** installed at `C:\Program Files\Blender Foundation\Blender 5.0\blender.exe` (93MB, build 2025-12-16). **BLENDER_PATH** correctly set in `.env`. **GEMINI_API_KEY** also configured. Detection logic in `blender_pipeline.py:find_blender_executable()` works: checks `BLENDER_PATH` env first, falls back to `shutil.which()`. Status: **READY FOR USE**. No code changes. |
+| 2026-02-03 | Codex | T-053 | 20m | COMPLETED | Added video splat pipeline helpers and docs. Files: `scripts/run-video-splat.ps1`, `scripts/run-video-splat.sh`, `docs/VIDEO_SPLAT_PIPELINE.md`. |
+| 2026-02-03 | Codex | T-054 | 15m | COMPLETED | Ran frontend `npm run lint` + `npm run build` (success) and backend pytest (18 passed, 7 skipped). Note: first pytest run failed due to WSL path mismatch, re-ran with Windows path. |
+| 2026-02-03 | Codex | T-055 | 10m | COMPLETED | Wrote LLM communication report with limitations and recommendations: `docs/LLM_COMMUNICATION_REPORT.md`. |
+| 2026-02-04 | Antigravity (w2) | T-057 | 15m | COMPLETED | Documented VS Build Tools C++ offline install on D: drive with nmake.exe. Concrete commands for layout creation, installation, and verification. See T-057 Findings below. |
+| 2026-02-04 | Claude (w3) | T-056 | 15m | COMPLETED | Diagnosed nmake unavailability: offline layout at `D:\VSLayout` (444 packages) exists, but installation to `D:\BuildTools` was NEVER run. nmake.exe confirmed inside VSIX packages. Solution: run installer from layout. See T-056 Findings below. |
+| 2026-02-04 | Claude (w3) | T-058 | 10m | COMPLETED | Fixed ffmpeg PATH for Nerfstudio. ffmpeg installed via winget at long path `C:\Users\beatr\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.0.1-full_build\bin` but NOT in system PATH. After adding to PATH + env vars, ns-process-data detects ffmpeg ✅ but now requires COLMAP. See T-058 Findings below. |
+
+## T-058 Findings: FFmpeg PATH Fix for Nerfstudio
+
+### Problem
+`ns-process-data` could not find ffmpeg even though `ffmpeg -version` worked in shell.
+
+### Root Cause
+FFmpeg installed via winget to a long path NOT in system PATH:
+```
+C:\Users\beatr\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.0.1-full_build\bin
+```
+
+### Solution
+Set environment variables before running ns-process-data:
+```powershell
+$ffmpegBin = "C:\Users\beatr\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.0.1-full_build\bin"
+$env:Path = "$ffmpegBin;" + $env:Path
+$env:FFMPEG_PATH = "$ffmpegBin\ffmpeg.exe"
+$env:FFPROBE_PATH = "$ffmpegBin\ffprobe.exe"
+```
+
+### Result
+✅ ffmpeg detected by ns-process-data (v8.0.1)
+❌ New blocker: COLMAP not installed
+
+### Next Step: Install COLMAP
+```powershell
+# Download COLMAP 3.13.0
+Invoke-WebRequest -Uri "https://github.com/colmap/colmap/releases/download/3.13.0/colmap-3.13.0-windows-cuda.zip" -OutFile "$env:USERPROFILE\Downloads\colmap.zip"
+
+# Extract
+Expand-Archive -Path "$env:USERPROFILE\Downloads\colmap.zip" -DestinationPath "C:\colmap" -Force
+
+# Add to system PATH (elevated PowerShell)
+$colmapPath = "C:\colmap\colmap-3.13.0-windows-cuda"
+[System.Environment]::SetEnvironmentVariable("Path", "$([System.Environment]::GetEnvironmentVariable('Path', 'Machine'));$colmapPath", "Machine")
+```
+
+## T-056 Findings: Why nmake.exe Is Not Available
+
+### Root Cause Diagnosis
+
+| Check | Status | Details |
+|-------|--------|---------|
+| Layout downloaded | ✅ | `D:\VSLayout` exists with 444 packages |
+| nmake.exe in packages | ✅ | Found at `Contents/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/nmake.exe` inside VSIX |
+| Installation completed | ❌ | `D:\BuildTools` does NOT exist |
+| VS 2022 on C: | ❌ | Empty directory at `C:\Program Files (x86)\Microsoft Visual Studio\2022` |
+
+### Problem
+
+The offline layout was successfully downloaded, but **Step 3 (installation) was never executed**. The packages remain compressed in VSIX format inside `D:\VSLayout`, and no extraction/installation occurred to `D:\BuildTools`.
+
+### Solution
+
+Run the installation command from the existing layout:
+
+```powershell
+# Run this from elevated PowerShell
+D:\VSLayout\vs_buildtools.exe --installPath "D:\BuildTools" `
+  --add Microsoft.VisualStudio.Workload.VCTools `
+  --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+  --includeRecommended `
+  --passive `
+  --norestart `
+  --wait
+```
+
+### Verification After Installation
+
+```powershell
+# 1. Check nmake.exe exists
+$nmakePath = Get-ChildItem -Path "D:\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\nmake.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($nmakePath) { Write-Host "✅ Found: $($nmakePath.FullName)" } else { Write-Host "❌ NOT found" }
+
+# 2. Test nmake works (via vcvars64)
+cmd /c "D:\BuildTools\VC\Auxiliary\Build\vcvars64.bat && nmake /?"
+```
+
+### Package Details (from Layout)
+
+The VC Tools package `Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base` contains:
+- `nmake.exe`
+- `cl.exe` (C/C++ compiler)
+- `link.exe` (linker)
+- `lib.exe`, `dumpbin.exe`, `cvtres.exe`, etc.
+
+MSVC version: **14.44.35207**
+
+### Expected Paths After Installation
+
+| Tool | Expected Path |
+|------|---------------|
+| nmake.exe | `D:\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\nmake.exe` |
+| cl.exe | `D:\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe` |
+| vcvars64.bat | `D:\BuildTools\VC\Auxiliary\Build\vcvars64.bat` |
+
+## T-057 Findings: VS Build Tools C++ Offline Install on D: Drive
+
+### Purpose
+Install Visual Studio Build Tools with C++ workload and nmake.exe to D: drive using offline layout for reliable, repeatable installs.
+
+### Step 1: Download Bootstrapper
+```powershell
+Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vs_buildtools.exe" -OutFile "D:\vs_buildtools.exe"
+```
+
+### Step 2: Create Offline Layout (~4-6GB download)
+```powershell
+D:\vs_buildtools.exe --layout D:\VSLayout `
+  --add Microsoft.VisualStudio.Workload.VCTools `
+  --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+  --add Microsoft.VisualStudio.Component.Windows11SDK.22621 `
+  --includeRecommended `
+  --lang en-US `
+  --wait
+```
+
+### Step 3: Install from Layout to D:\BuildTools
+```powershell
+D:\VSLayout\vs_buildtools.exe --installPath "D:\BuildTools" `
+  --add Microsoft.VisualStudio.Workload.VCTools `
+  --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+  --add Microsoft.VisualStudio.Component.Windows11SDK.22621 `
+  --includeRecommended `
+  --passive `
+  --norestart `
+  --wait
+```
+
+### Step 4: Verify nmake.exe
+```powershell
+$nmakePath = Get-ChildItem -Path "D:\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\nmake.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($nmakePath) {
+    Write-Host "✅ nmake.exe found at: $($nmakePath.FullName)"
+    & $nmakePath.FullName /? 2>&1 | Select-Object -First 3
+} else {
+    Write-Host "❌ nmake.exe NOT found"
+}
+```
+
+### Step 5: Set Up Developer Environment
+```powershell
+# Option A: Use vcvars64.bat (sets all env vars)
+cmd /k "D:\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+
+# Option B: Add to PATH manually
+$vcPath = (Get-ChildItem "D:\BuildTools\VC\Tools\MSVC" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+$env:PATH = "$vcPath\bin\Hostx64\x64;$env:PATH"
+```
+
+### Verification Checklist
+
+| Tool | Path | Check Command |
+|------|------|---------------|
+| nmake.exe | `D:\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\nmake.exe` | `nmake /?` |
+| cl.exe | `D:\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\cl.exe` | `cl` |
+| link.exe | `D:\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe` | `link /?` |
+
+### Alternative: Winget (No Offline Layout)
+```powershell
+winget install Microsoft.VisualStudio.2022.BuildTools --override "--installPath D:\BuildTools --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive --wait"
+```
+
+### Key Components Installed
+
+| Component | Description |
+|-----------|-------------|
+| `Microsoft.VisualStudio.Workload.VCTools` | C++ build tools core |
+| `Microsoft.VisualStudio.Component.VC.Tools.x86.x64` | MSVC v143 (cl, link, nmake) |
+| `Microsoft.VisualStudio.Component.Windows11SDK.22621` | Windows SDK (headers, libs) |
+
+### Notes
+- Offline layout can be reused for multiple machines
+- Total disk usage: ~4GB for layout, ~3GB for install
+- nmake.exe requires vcvars64.bat OR manual PATH setup to work from any terminal
+- For Python native extensions (numpy, etc.), use Developer Command Prompt or set PATH first
+
+## T-045 Findings: Blender Install Verification
+
+### Install Status
+| Check | Result |
+|-------|--------|
+| Blender installed | ✅ Blender 5.0.1 |
+| Location | `C:\Program Files\Blender Foundation\Blender 5.0\blender.exe` |
+| File size | 93MB |
+| Build date | 2025-12-16 |
+| In PATH | ❌ (but not required) |
+| BLENDER_PATH in .env | ✅ Correctly configured |
+| GEMINI_API_KEY in .env | ✅ Configured |
+
+### Detection Logic (`blender_pipeline.py:17-21`)
+```python
+def find_blender_executable() -> Optional[str]:
+    env_var = os.environ.get("BLENDER_PATH")
+    if env_var:
+        return env_var
+    return shutil.which("blender")
+```
+**Verdict:** Works correctly. Prioritizes `.env` over PATH.
+
+### Verification Command
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" --version
+# Output: Blender 5.0.1, build date: 2025-12-16
+```
 
 ## T-042 Findings: Automation Scripts Review
 

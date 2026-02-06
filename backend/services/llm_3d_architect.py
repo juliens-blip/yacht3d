@@ -77,8 +77,8 @@ class LLM3DArchitect:
         self.model = None
         if HAS_GENAI and self.api_key:
             genai.configure(api_key=self.api_key)
-            # Use gemini-1.5-flash for speed/cost balance, or 2.0 if available
-            self.model = genai.GenerativeModel('gemini-1.5-flash')
+            # Use the latest flash model for speed/cost balance
+            self.model = genai.GenerativeModel('gemini-flash-latest')
         else:
             logger.warning("LLM3DArchitect disabled: Missing GEMINI_API_KEY or google-generativeai package.")
 
